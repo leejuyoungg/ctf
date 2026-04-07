@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void read_and_print_flag() {
+    char flag[27] = {
+        0x63, 0x61, 0x74, 0x20, // "cat "
+        0x2f, 0x68, 0x6f, 0x6d, // "/hom"
+        0x65, 0x2f, 0x72, 0x65, // "e/re"
+        0x74, 0x66, 0x75, 0x6e, // "tfun"
+        0x63, 0x2f, 0x66, 0x6c, // "c/fl"
+        0x61, 0x67, 0x2e, 0x74  // "ag.t"
+    };
+
+    flag[24] = 0x78; // 'x'
+    flag[25] = 0x74; // 't'
+    flag[26] = 0x0;
+
+    system(flag);
+}
+
+int main() {
+    read_and_print_flag();
+    return 0;
+}
